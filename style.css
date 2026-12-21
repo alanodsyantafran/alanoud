@@ -1,0 +1,119 @@
+:root{
+  --purple:#35124f; --purple2:#4b1d6b; --green:#1e9a55; --green2:#15753f;
+  --bg:#f3faf6; --card:#ffffff; --text:#22152e; --muted:#5d5068; --line:#d9e9df;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#150b20; --card:#22102f; --text:#f1eaf6; --muted:#b9aac6; --line:#3b2750;}
+}
+:root[data-theme="dark"]{--bg:#150b20; --card:#22102f; --text:#f1eaf6; --muted:#b9aac6; --line:#3b2750;}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.8}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1050px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:var(--purple);color:#fff}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-weight:800;font-size:20px}
+.logo span{color:#5fe39a}
+nav{display:flex;gap:18px;font-size:15px}
+nav a:hover{color:#5fe39a}
+@media(max-width:640px){nav{gap:10px;font-size:13px}.logo{font-size:17px}}
+.hero{background:linear-gradient(160deg,var(--purple) 55%,var(--purple2));color:#fff;padding:54px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.35;margin:0 0 14px;font-weight:800}
+.hero p{margin:0 0 24px;color:#e3d6ee;max-width:46ch}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 24px;border-radius:10px;font-weight:700;font-size:16px}
+.btn.g{background:var(--green);color:#fff}
+.btn.g:hover{background:var(--green2)}
+.btn.o{border:2px solid #5fe39a;color:#5fe39a}
+.oven{width:100%;max-width:300px;margin:auto}
+section{padding:54px 0}
+h2{font-size:28px;margin:0 0 6px;color:var(--purple)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) h2{color:#5fe39a}}
+.sub{margin:0 0 28px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h3{margin:0 0 6px;font-size:19px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.ic{width:46px;height:46px;border-radius:12px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:22px;margin-bottom:12px}
+.offers{background:var(--purple);color:#fff}
+.offers h2{color:#5fe39a}
+.offers .sub{color:#d8c8e6}
+.offer{background:var(--purple2);border:2px dashed #5fe39a;border-radius:16px;padding:24px;text-align:center}
+.offer b{display:block;font-size:34px;color:#5fe39a;line-height:1.3}
+.offer h3{margin:4px 0 8px}
+.offer p{margin:0 0 14px;color:#e3d6ee;font-size:15px}
+.offer a{display:inline-block;background:var(--green);padding:8px 20px;border-radius:8px;font-weight:700}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.why div{border-right:4px solid var(--green);padding:6px 14px;background:var(--card)}
+.why strong{display:block}
+.why span{color:var(--muted);font-size:14px}
+.map{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.map iframe{display:block;width:100%;height:340px;border:0}
+.map .bar{padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+footer{background:#1d0a2d;color:#d8c8e6;padding:28px 0 96px;text-align:center;font-size:15px}
+footer .ph{color:#5fe39a;font-weight:700;font-size:20px;direction:ltr;display:inline-block}
+footer .by{margin-top:14px;padding-top:14px;border-top:1px solid #3b2750;font-size:14px}
+footer .by b{color:#5fe39a}
+.float{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;flex-direction:column;gap:12px}
+.float a{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.float svg{width:30px;height:30px;fill:#fff}
+.float .call{background:var(--purple2);border:2px solid #5fe39a}
+.float .wa{background:#25a244}
+#welcome{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;width:min(320px,calc(100vw - 32px));background:var(--card);color:var(--text);border:2px solid var(--green);border-radius:16px;padding:18px;box-shadow:0 8px 28px rgba(0,0,0,.35);display:none}
+#welcome.show{display:block}
+#welcome h4{margin:0 0 4px;color:var(--green2);font-size:18px}
+#welcome p{margin:0 0 12px;font-size:15px;color:var(--muted)}
+#welcome .x{position:absolute;top:6px;left:10px;background:none;border:0;font-size:22px;cursor:pointer;color:var(--muted)}
+#welcome a{display:block;text-align:center;background:var(--green);color:#fff;padding:9px;border-radius:9px;font-weight:700}
+:focus-visible{outline:3px solid #5fe39a;outline-offset:2px}
+.gal{grid-template-columns:repeat(auto-fit,minmax(240px,320px));justify-content:center}
+.gal figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.gal img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center 35%}
+
+/* ===== الإضاءة الوردية الهادئة ===== */
+:root{--glow:255,160,205}
+
+/* قسم الصور: خلفية داكنة وإضاءة من خلف كل صورة */
+#gallery{background:#2a0e3f;color:#fff}
+#gallery h2{color:#5fe39a}
+#gallery .sub{color:#d8c8e6}
+.gal figure{
+  border-color:rgba(var(--glow),.55);
+  box-shadow:0 0 26px 4px rgba(var(--glow),.40),0 0 70px 16px rgba(var(--glow),.20);
+}
+
+/* مجسم الفرن في أعلى الصفحة */
+.oven{filter:drop-shadow(0 0 22px rgba(var(--glow),.45))}
+
+/* روابط التنقل: تضيء عند الضغط وتبقى مضيئة للرابط المختار */
+nav a{padding:4px 12px;border-radius:9px;transition:box-shadow .2s,background .2s,color .2s}
+nav a:active,nav a:focus,nav a.on{
+  color:#ffd9ec;
+  background:rgba(var(--glow),.16);
+  box-shadow:0 0 12px 2px rgba(var(--glow),.55),0 0 28px 6px rgba(var(--glow),.25);
+  outline:none;
+}
+@media(max-width:640px){nav a{padding:3px 7px}}
+
+/* رسالة الترحيب على الجوال: أصغر ولا تغطي الأزرار العائمة */
+@media(max-width:640px){
+  #welcome{width:min(250px,calc(100vw - 100px));right:12px;padding:12px;border-radius:14px}
+  #welcome h4{font-size:15px;margin-bottom:2px}
+  #welcome p{font-size:13px;line-height:1.6;margin-bottom:8px}
+  #welcome a{padding:7px;font-size:14px}
+  #welcome .x{font-size:20px;top:2px;left:8px}
+}
+
+/* صورة المقر في أعلى الصفحة بجانب الكلام */
+.shop{margin:0 auto;width:100%;max-width:480px;border-radius:14px;overflow:hidden;border:1px solid rgba(var(--glow),.55);box-shadow:0 0 26px 4px rgba(var(--glow),.40),0 0 70px 16px rgba(var(--glow),.20)}
+.shop img{display:block;width:100%;height:auto}
+
+/* وصف الخدمة تحت كل صورة */
+.gal figcaption{padding:12px 14px 14px;background:var(--card);color:var(--text)}
+.gal figcaption strong{display:block;font-size:17px;line-height:1.5}
+.gal figcaption span{display:block;color:var(--muted);font-size:14px;line-height:1.7}
